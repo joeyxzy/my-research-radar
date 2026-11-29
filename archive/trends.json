@@ -14,6 +14,18 @@
             "https://huggingface.co/papers/2611.25980"
           ],
           "next_question": "打断/接管评测在真机上能否稳定复现（hold 是否引起滑动、retained 技能是否退化），且 AFFECT 的动作效果相关性提升能否跨种子与跨数据集成立？"
+        },
+        {
+          "week": "2026-11-30",
+          "direction": "growing",
+          "confidence": "medium",
+          "claim": "WorldLeague 以物理谓词满足度给分、RUIBench 把 action abstraction 与 interaction form 交叉为 13 个接口、RoboDojo-Mirror 用无镜/镜面条件暴露无接触 phantom targeting，共同把接口变量与结构化视觉歧义纳入评估。均为作者自述，开放日志有限。",
+          "evidence_urls": [
+            "https://huggingface.co/papers/2611.30989",
+            "https://huggingface.co/papers/2611.31115",
+            "https://arxiv.org/abs/2611.33010"
+          ],
+          "next_question": "RUIBench 的 13 接口在未见环境与不同 VLA checkpoint 上是否稳定复现 45%→81% 的接口效应；WorldLeague 的 Interactive Score 与物理成功率是否单调相关；镜面条件下无接触失败能否用同一归因工具在真机复现？"
         }
       ]
     },
@@ -29,6 +41,17 @@
             "https://github.com/huggingface/lerobot/pull/5416"
           ],
           "next_question": "流式前缀在 LIBERO 与真机上的任务成功率是否不低于整 chunk 解码，首动作延迟收益能否在 30Hz 控制环下保持且不引入动作不一致？"
+        },
+        {
+          "week": "2026-11-30",
+          "direction": "mixed",
+          "confidence": "low",
+          "claim": "本周无 NAT VLA 式流式动作前缀新证据，该主题暂时缺少直接支持。FAVLA 的力自适应多速率与 FreshVLA 的 FFT/DCT 频率正则化从频率分离角度间接支持动作生成应按时间尺度分层，但均未证明动作 token 前缀可先解码执行而不损成功率。",
+          "evidence_urls": [
+            "https://arxiv.org/abs/2602.23648",
+            "https://arxiv.org/abs/2611.33635"
+          ],
+          "next_question": "频率分离（多速率、高低频正则）的收益是否来自首动作延迟下降，还是来自表征解耦；流式前缀在 LIBERO 与真机 30Hz 控制环下的成功率与动作一致性是否仍不劣于整 chunk 解码？"
         }
       ]
     },
@@ -48,6 +71,20 @@
             "https://github.com/sgl-project/sglang/pull/50929"
           ],
           "next_question": "可变预算图集与 runtime 参数化 kernel 在更大分辨率/音频变化范围下，P99 延迟收益与数值一致性是否同时成立，图捕获显存与热身成本是否可接受？"
+        },
+        {
+          "week": "2026-11-30",
+          "direction": "growing",
+          "confidence": "medium",
+          "claim": "本周图化证据从视觉/音频 encoder 扩展到 beam decode 与 block-level graph：SGLang PR 53659/53660 把 beam search 纳入 CUDA graph 并消除 host sync，TensorRT-LLM PR 22587 引入 block 级 CUDA graphs，SGLang PR 53704 做 DiT pipeline parallelism；QSA prefill 切 FlashInfer 处理相邻 query 行组。均为开发者自述，未见独立复现。",
+          "evidence_urls": [
+            "https://github.com/sgl-project/sglang/pull/53659",
+            "https://github.com/sgl-project/sglang/pull/53660",
+            "https://github.com/NVIDIA/TensorRT-LLM/pull/22587",
+            "https://github.com/sgl-project/sglang/pull/53704",
+            "https://github.com/vllm-project/vllm/pull/69735"
+          ],
+          "next_question": "beam-search 与 block-level graph 在 beam width、trie 尺寸与动态 batch 变化下，P99 延迟收益与位级一致性是否同时成立；图捕获与热身的显存/时间成本在多租户 VLA 小 batch 场景是否可接受？"
         }
       ]
     },
@@ -66,6 +103,20 @@
             "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.3.0"
           ],
           "next_question": "在长 horizon 控制推理中专家热点是否稳定，流式放置与 MXFP8/NVFP4 量化叠加后 expert miss 率与 P99 步延迟是否仍优于纯 GPU 驻留？"
+        },
+        {
+          "week": "2026-11-30",
+          "direction": "mixed",
+          "confidence": "high",
+          "claim": "本周一面深化低精度 MoE（FlashInfer NVFP4 epilogue、vLLM sparse_disk 权重增量、ROCm 动态 EPLB、SGLang paged experts combining 契约），一面暴露静默错误：FlashInfer PR 9367 确认 hidden_size 128 对齐但非 256 对齐时 NVFP4 MoE 无报错返回错误结果，GSM8K 90%→17%。EPLB 在线重排 0.3–1s 对高频控制不可接受。",
+          "evidence_urls": [
+            "https://github.com/flashinfer-ai/flashinfer/pull/9848",
+            "https://github.com/flashinfer-ai/flashinfer/pull/9367",
+            "https://github.com/vllm-project/vllm/pull/69112",
+            "https://github.com/vllm-project/vllm/pull/70258",
+            "https://github.com/sgl-project/sglang/pull/53398"
+          ],
+          "next_question": "hidden_size 几何约束之外，NVFP4/MXFP8 MoE 还有哪些无报错错误模式；在线 EPLB 重排能否异步化到 30Hz 控制环的空闲窗口，并与流式放置叠加后 expert miss 率与 P99 步延迟是否仍优于纯 GPU 驻留？"
         }
       ]
     },
@@ -82,6 +133,18 @@
             "https://huggingface.co/papers/2611.26444"
           ],
           "next_question": "是否存在可复现系统同时支持增量观测中断、策略重查询与世界模型多候选并行排序，其调度开销是否低于端到端 VLA 单次推理？"
+        },
+        {
+          "week": "2026-11-30",
+          "direction": "emerging",
+          "confidence": "low",
+          "claim": "PipeAxes 把 prefill batch width、layer slice depth、activation transfer size 解耦并用 latency slack 统一调度，是本周最接近实时调度的系统工作；X-Harness 给出 VLM 调用时机按能力与不确定性调度的证据；FAVLA 给出力事件触发。但支持观测中断、策略重查询与世界模型多候选并行排序的统一系统仍无一手实现。",
+          "evidence_urls": [
+            "https://arxiv.org/abs/2611.34615",
+            "https://arxiv.org/abs/2611.34778",
+            "https://arxiv.org/abs/2602.23648"
+          ],
+          "next_question": "PipeAxes 的 latency slack 调度能否直接承载环境反馈中断与重规划请求，其 goodput 收益在真实跨节点拓扑与 INT4 通信压缩精度下是否保持；是否存在可复现系统把 X-Harness 的调用时机策略与多候选 world-model rollout 排序统一到同一调度器？"
         }
       ]
     }
